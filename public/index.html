@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adetola Sanni · AI Engineer</title>
+<meta name="description" content="Adetola Sanni, AI engineer and data analyst in Hull, UK. LLM workflows, evaluation harnesses and BI.">
+<meta name="theme-color" content="#0a0714">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#0a0714}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.nav-a:hover{color:var(--accent)}
+.nav-pill{border:1px solid var(--line); border-radius:999px; transition:background .2s ease, border-color .2s ease, color .2s ease}
+.nav-pill:hover{background:color-mix(in srgb, var(--accent) 14%, transparent); border-color:var(--accent)}
+.card{transition:border-color .25s ease, transform .25s ease, box-shadow .25s ease}
+.card:hover{border-color:var(--accent); transform:translateY(-4px); box-shadow:0 18px 44px -20px color-mix(in srgb, var(--accent) 70%, transparent)}
+.btn{position:relative; overflow:hidden; transition:filter .2s ease}
+.btn::after{content:''; position:absolute; inset:0; transform:translateX(-130%); background:linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.5) 50%, transparent 70%); pointer-events:none}
+.btn:hover::after{transform:translateX(130%); transition:transform .7s ease}
+.btn:hover{filter:brightness(1.12)}
+.link-row:hover{color:var(--accent)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.3}}
+.sweep{transform-box:view-box;transform-origin:260px 240px;animation:spin 9s linear infinite}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes rise{from{opacity:0; transform:translateY(24px)}to{opacity:1; transform:none}}
+@keyframes revealIn{from{opacity:0; transform:translateY(40px)}to{opacity:1; transform:none}}
+@keyframes shimmer{to{background-position:200% 0}}
+@keyframes ping{from{transform:scale(1); opacity:0.9}to{transform:scale(5); opacity:0}}
+@keyframes glow{50%{box-shadow:0 0 24px color-mix(in srgb, var(--accent) 95%, transparent)}}
+.hero-left>*{animation:rise .85s cubic-bezier(.2,.7,.2,1) backwards}
+.hero-left>*:nth-child(2){animation-delay:.1s}
+.hero-left>*:nth-child(3){animation-delay:.2s}
+.hero-left>*:nth-child(4){animation-delay:.3s}
+.hero-left>*:nth-child(5){animation-delay:.4s}
+.hero-left>*:nth-child(6){animation-delay:.5s}
+.hero-left>*:nth-child(7){animation-delay:.6s}
+.hud{animation:rise 1s .35s cubic-bezier(.2,.7,.2,1) backwards}
+.shimmer{display:inline-block; padding-right:0.06em; background:linear-gradient(90deg, var(--accent), var(--violet), var(--accent)); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; animation:shimmer 7s linear infinite}
+.ping{transform-box:fill-box; transform-origin:center; fill:none; stroke:var(--accent); stroke-width:1.5; animation:ping 3.2s ease-out infinite}
+.spin-slow{transform-box:view-box; transform-origin:260px 240px; animation:spin 70s linear infinite reverse}
+.node-glow{animation:glow 3.2s ease-in-out infinite}
+.track:hover{animation-play-state:paused}
+details>summary{list-style:none; cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:14px}
+.chev{flex:none; transition:transform .25s ease}
+details[open]>summary .chev{transform:rotate(180deg)}
+.xp{transition:border-color .25s ease}
+.xp:hover{border-color:var(--accent)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@supports (animation-timeline: view()){.bar{transform-origin:left center; animation:grow linear backwards; animation-timeline:view(); animation-range:entry 10% entry 70%}}
+.bizcard{transform:rotate(-2deg); transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.bizcard:hover{transform:rotate(0deg) translateY(-6px)}
+.typed-line{min-height:2.45em}
+@media (max-width:480px){.typed-line{min-height:3.7em}}
+@supports (animation-timeline: view()){.reveal{animation:revealIn linear backwards; animation-timeline:view(); animation-range:entry 0% entry 40%}}
+@keyframes blink{50%{opacity:0}}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(26px,-20px)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.cursor{animation:blink 1s steps(1) infinite}
+.drift{animation:drift 16s ease-in-out infinite alternate}
+.track{display:flex; width:max-content; animation:marquee 38s linear infinite}
+.nav-links{display:flex}
+.stat{transition:border-color .2s ease, transform .2s ease}
+.stat:hover{border-color:var(--accent); transform:translateY(-3px)}
+@media (max-width:720px){.nav-links{display:none}}
+@media (prefers-reduced-motion:reduce){.bar{animation:none}.bizcard,.bizcard:hover{transform:none;transition:none}.sweep,.pulse,.cursor,.drift,.track,.reveal,.hero-left>*,.hud,.shimmer,.ping,.spin-slow,.node-glow{animation:none}.btn::after{display:none}.stat{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div id="top" style="--accent:#b79cff; --violet:oklch(0.78 0.14 340); --ink:#efeaff; --mute:#a69cc4; --line:rgba(190,170,255,0.18); --panel:rgba(18,13,34,0.86); position:relative; overflow-x:clip; background:#0a0714; color:#efeaff; font-family:'Hanken Grotesk',system-ui,sans-serif; font-size:15px; line-height:1.6">
+
+  <svg aria-hidden="true" viewBox="0 0 1360 1000" preserveAspectRatio="xMidYMin slice" style="position:absolute; top:0; left:0; width:100%; height:1000px; pointer-events:none; opacity:0.7"><g class="drift" style="animation-duration:18s; animation-delay:0s"><g stroke="rgba(190,170,255,0.22)" stroke-width="1"><line x1="60" y1="560" x2="170" y2="640"/><line x1="170" y1="640" x2="120" y2="760"/><line x1="170" y1="640" x2="260" y2="720"/><line x1="120" y1="760" x2="40" y2="860"/><line x1="120" y1="760" x2="260" y2="720"/></g><circle class="pulse" cx="60" cy="560" r="4" style="animation-delay:-0.7s; animation-duration:3.0s; fill:var(--accent)"/><circle class="pulse" cx="170" cy="640" r="3" style="animation-delay:-1.4s; animation-duration:3.6s; fill:var(--violet)"/><circle class="pulse" cx="120" cy="760" r="5" style="animation-delay:-2.1s; animation-duration:4.2s; fill:var(--accent)"/><circle class="pulse" cx="260" cy="720" r="3" style="animation-delay:-2.8s; animation-duration:2.4s; fill:var(--accent)"/><circle class="pulse" cx="40" cy="860" r="3" style="animation-delay:-0.5s; animation-duration:3.0s; fill:var(--violet)"/></g><g class="drift" style="animation-duration:22s; animation-delay:-6s"><g stroke="rgba(190,170,255,0.22)" stroke-width="1"><line x1="1180" y1="120" x2="1290" y2="60"/><line x1="1180" y1="120" x2="1250" y2="220"/><line x1="1250" y1="220" x2="1120" y2="250"/><line x1="1250" y1="220" x2="1330" y2="330"/><line x1="1290" y1="60" x2="1250" y2="220"/></g><circle class="pulse" cx="1180" cy="120" r="4" style="animation-delay:-1.2s; animation-duration:3.6s; fill:var(--violet)"/><circle class="pulse" cx="1290" cy="60" r="3" style="animation-delay:-1.9s; animation-duration:4.2s; fill:var(--accent)"/><circle class="pulse" cx="1250" cy="220" r="5" style="animation-delay:-2.6s; animation-duration:2.4s; fill:var(--accent)"/><circle class="pulse" cx="1120" cy="250" r="3" style="animation-delay:-0.3s; animation-duration:3.0s; fill:var(--violet)"/><circle class="pulse" cx="1330" cy="330" r="3" style="animation-delay:-1.0s; animation-duration:3.6s; fill:var(--accent)"/></g><g class="drift" style="animation-duration:14s; animation-delay:-3s"><g stroke="rgba(190,170,255,0.22)" stroke-width="1"><line x1="640" y1="820" x2="740" y2="880"/><line x1="740" y1="880" x2="860" y2="820"/><line x1="860" y1="820" x2="960" y2="870"/></g><circle class="pulse" cx="640" cy="820" r="3" style="animation-delay:-1.7s; animation-duration:4.2s; fill:var(--accent)"/><circle class="pulse" cx="740" cy="880" r="4" style="animation-delay:-2.4s; animation-duration:2.4s; fill:var(--violet)"/><circle class="pulse" cx="860" cy="820" r="3" style="animation-delay:-0.1s; animation-duration:3.0s; fill:var(--accent)"/><circle class="pulse" cx="960" cy="870" r="3" style="animation-delay:-0.8s; animation-duration:3.6s; fill:var(--violet)"/></g></svg>
+
+  <div style="position:relative; max-width:1280px; margin:0 auto; padding:0 32px">
+
+    <!-- nav -->
+    <header style="position:sticky; top:16px; z-index:10; margin-top:20px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:8px 8px 8px 12px; border:1px solid var(--line); border-radius:999px; background:rgba(12,8,24,0.72); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px)">
+      <a href="#top" aria-label="Adetola Sanni, back to top" style="display:flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; border:1px solid var(--accent); text-decoration:none; font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:14px; letter-spacing:0.02em; color:var(--accent)">AS</a>
+      <nav class="nav-links" aria-label="Primary" style="gap:8px">
+        <a class="nav-a nav-pill" href="#experience" style="display:inline-flex; align-items:center; min-height:44px; padding:0 18px; text-decoration:none; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute)">Experience</a><a class="nav-a nav-pill" href="#work" style="display:inline-flex; align-items:center; min-height:44px; padding:0 18px; text-decoration:none; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute)">Work</a>
+        <a class="nav-a nav-pill" href="#impact" style="display:inline-flex; align-items:center; min-height:44px; padding:0 18px; text-decoration:none; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute)">Impact</a><a class="nav-a nav-pill" href="#skills" style="display:inline-flex; align-items:center; min-height:44px; padding:0 18px; text-decoration:none; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute)">Skills</a><a class="nav-a nav-pill" href="#approach" style="display:inline-flex; align-items:center; min-height:44px; padding:0 18px; text-decoration:none; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute)">Approach</a>
+      </nav>
+      <a class="btn" href="#contact" style="display:inline-flex; align-items:center; height:44px; padding:0 22px; border-radius:999px; background:var(--accent); color:#140d2b; text-decoration:none; font-family:'JetBrains Mono',monospace; font-weight:500; font-size:12px; letter-spacing:0.06em">Contact</a>
+    </header>
+
+    <!-- hero -->
+    <section style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap:40px; align-items:start; padding:32px 0 8px">
+      <div class="hero-left" style="display:flex; flex-direction:column; align-items:flex-start; gap:18px">
+        <div style="display:flex; flex-direction:column; gap:6px; padding:14px 18px; border:1px solid var(--line); border-radius:10px; background:rgba(18,13,34,0.8); font-family:'JetBrains Mono',monospace; font-size:12px">
+          <span style="color:var(--mute)">$ whoami</span>
+          <span style="color:var(--accent)">ai_engineer // data_analyst // hull_uk<span class="cursor" aria-hidden="true" style="display:inline-block; width:8px; height:15px; margin-left:6px; vertical-align:-2px; background:var(--accent)"></span></span>
+        </div>
+        <h1 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:clamp(38px, 5.6vw, 72px); line-height:0.98; letter-spacing:-0.02em">Adetola <em class="shimmer" style="font-style:italic; color:var(--accent)">Sanni</em></h1>
+        <div style="font-family:'Chakra Petch',sans-serif; font-weight:500; font-size:clamp(20px, 2.4vw, 28px); line-height:1.2" class="typed-line" aria-live="off">I build <em id="typed" style="font-style:italic; color:var(--accent)">AI systems you can measure</em><span class="cursor" aria-hidden="true" style="display:inline-block; width:3px; height:0.9em; margin-left:4px; vertical-align:-0.1em; background:var(--accent)"></span></div>
+        <p style="margin:0; max-width:440px; font-size:16px; color:var(--mute); text-wrap:pretty">AI engineer with 8+ years in data, business intelligence and reporting, and an MSc in AI &amp; Data Science. I build applications people use every day, and the evaluation harnesses that show when a model is helping and when it isn't.</p>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); letter-spacing:0.02em">Python · FastAPI · React · PostgreSQL · Claude &amp; OpenAI APIs</div>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:6px">
+          <a class="btn" href="#work" style="display:inline-flex; align-items:center; gap:12px; height:44px; padding:0 24px; background:var(--accent); color:#140d2b; text-decoration:none; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:14px; letter-spacing:0.04em; clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px))">View projects <span aria-hidden="true">→</span></a>
+          <a class="nav-a" href="mailto:sannitl@yahoo.com" style="display:inline-flex; align-items:center; height:44px; padding:0 22px; border:1px solid var(--line); border-radius:999px; text-decoration:none; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:14px; letter-spacing:0.04em">Email me</a>
+        </div>
+      </div>
+
+      <!-- HUD panel -->
+      <div class="hud" style="border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--panel)">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute)">
+          <span>profile.map</span>
+          <span style="display:inline-flex; align-items:center; gap:8px; color:var(--accent)"><span class="pulse" aria-hidden="true" style="width:6px; height:6px; border-radius:50%; background:var(--accent)"></span>scanning</span>
+        </div>
+        <div style="padding:16px">
+          <svg viewBox="0 0 520 480" role="img" aria-label="Radar diagram linking data, models, product and evals" style="display:block; width:100%; height:auto; max-width:440px; margin:0 auto">
+            <g fill="none" stroke="rgba(190,170,255,0.24)" stroke-width="1">
+              <circle cx="260" cy="240" r="42"></circle>
+              <circle cx="260" cy="240" r="85"></circle>
+              <circle cx="260" cy="240" r="127"></circle>
+              <circle cx="260" cy="240" r="170"></circle>
+              <line x1="260" y1="60" x2="260" y2="420"></line>
+              <line x1="80" y1="240" x2="440" y2="240"></line>
+              <line x1="133" y1="113" x2="387" y2="367" stroke-dasharray="3 6"></line>
+              <line x1="387" y1="113" x2="133" y2="367" stroke-dasharray="3 6"></line>
+            </g>
+            <polygon points="260,120 400,240 260,330 150,240" style="fill:var(--accent); fill-opacity:0.12; stroke:var(--accent)" stroke-width="1.5"></polygon>
+            <circle class="spin-slow" cx="260" cy="240" r="186" fill="none" stroke="rgba(190,170,255,0.35)" stroke-width="1.5" stroke-dasharray="2 12"></circle>
+            <g>
+              <circle class="ping" cx="260" cy="120" r="5"></circle>
+              <circle class="ping" cx="400" cy="240" r="5" style="animation-delay:0.8s"></circle>
+              <circle class="ping" cx="260" cy="330" r="5" style="animation-delay:1.6s"></circle>
+              <circle class="ping" cx="150" cy="240" r="5" style="animation-delay:2.4s"></circle>
+            </g>
+            <g class="sweep">
+              <path d="M260 240 L260 70 A170 170 0 0 1 357.5 100.7 Z" style="fill:var(--accent)" fill-opacity="0.2"></path>
+              <line x1="260" y1="240" x2="357.5" y2="100.7" style="stroke:var(--accent)" stroke-width="1.5"></line>
+            </g>
+            <g style="fill:var(--accent)">
+              <circle cx="260" cy="120" r="4.5"></circle>
+              <circle cx="400" cy="240" r="4.5"></circle>
+              <circle cx="260" cy="330" r="4.5"></circle>
+              <circle cx="150" cy="240" r="4.5"></circle>
+            </g>
+            <g style="fill:var(--violet)">
+              <circle class="pulse" cx="330" cy="170" r="3.5"></circle>
+              <circle class="pulse" cx="195" cy="298" r="3.5"></circle>
+              <circle cx="318" cy="292" r="3"></circle>
+              <circle cx="205" cy="176" r="3"></circle>
+            </g>
+            <g font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.6" fill="#a69cc4">
+              <text x="260" y="44" text-anchor="middle">DATA</text>
+              <text x="260" y="450" text-anchor="middle">EVALS</text>
+              <text x="450" y="244" text-anchor="start">MODELS</text>
+              <text x="70" y="244" text-anchor="end">PRODUCT</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ticker -->
+    <section aria-label="Technologies" style="padding:0 0 32px">
+      <div style="overflow:hidden; padding:16px 0; border-radius:12px; background:var(--accent); color:#140d2b; font-family:'JetBrains Mono',monospace; font-weight:500; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; transform:rotate(-1deg)">
+        <div class="track"><div style="display:flex"><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">AI engineering<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">Python<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">LLM evals<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">FastAPI<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">React<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">PostgreSQL<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">Claude API<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">OpenAI API<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">Prompt engineering<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">Power BI<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">SQL Server<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">Data pipelines<span aria-hidden="true">◆</span></span></div><div aria-hidden="true" style="display:flex"><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">AI engineering<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">Python<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">LLM evals<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">FastAPI<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">React<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">PostgreSQL<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">Claude API<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">OpenAI API<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">Prompt engineering<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">Power BI<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">SQL Server<span aria-hidden="true">◆</span></span><span style="display:inline-flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap">Data pipelines<span aria-hidden="true">◆</span></span></div></div>
+      </div>
+    </section>
+
+    <!-- stats -->
+    <section aria-label="Career in numbers" style="padding:0 0 40px">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap:16px">
+        <div class="stat reveal" style="display:flex; flex-direction:column; gap:8px; padding:24px 22px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+          <div style="font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:clamp(26px, 2.8vw, 34px); line-height:1; color:var(--accent)">8+</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.06em; color:var(--mute)">years in data and BI</div>
+        </div>
+        <div class="stat reveal" style="display:flex; flex-direction:column; gap:8px; padding:24px 22px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+          <div style="font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:clamp(26px, 2.8vw, 34px); line-height:1; color:var(--accent)">200+</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.06em; color:var(--mute)">financial institutions served</div>
+        </div>
+        <div class="stat reveal" style="display:flex; flex-direction:column; gap:8px; padding:24px 22px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+          <div style="font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:clamp(26px, 2.8vw, 34px); line-height:1; color:var(--accent)">1,300+</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.06em; color:var(--mute)">SQL Server databases managed</div>
+        </div>
+        <div class="stat reveal" style="display:flex; flex-direction:column; gap:8px; padding:24px 22px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+          <div style="font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:clamp(26px, 2.8vw, 34px); line-height:1; color:var(--accent)">75%</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.06em; color:var(--mute)">less manual reporting effort</div>
+        </div>
+        <div class="stat reveal" style="display:flex; flex-direction:column; gap:8px; padding:24px 22px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+          <div style="font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:clamp(26px, 2.8vw, 34px); line-height:1; color:var(--accent)">65%+</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.06em; color:var(--mute)">fewer operational failures</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- experience -->
+    <section id="experience" style="padding:0 0 44px">
+      <div class="reveal" style="display:flex; flex-direction:column; gap:10px; margin-bottom:18px; max-width:680px">
+        <div style="display:flex; align-items:center; gap:12px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute)"><span style="padding:3px 10px; border-radius:6px; background:var(--accent); color:#140d2b; font-weight:500">01</span>Experience</div>
+        <h2 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:clamp(24px, 3vw, 36px); line-height:1.08; text-wrap:balance">From reporting to AI engineering</h2>
+        <p style="margin:0; color:var(--mute); text-wrap:pretty">Eight years of building trusted data systems in regulated banking and commercial settings, now applied to AI.</p>
+      </div>
+      <div style="position:relative; display:flex; flex-direction:column; gap:24px; padding-left:36px">
+        <div aria-hidden="true" style="position:absolute; left:9px; top:10px; bottom:10px; width:2px; background:linear-gradient(var(--accent), rgba(190,170,255,0.18))"></div>
+        <div style="position:relative">
+          <span class="node-glow" aria-hidden="true" style="position:absolute; left:-36px; top:18px; width:20px; height:20px; box-sizing:border-box; border-radius:50%; background:#0a0714; border:2px solid var(--accent); box-shadow:0 0 14px color-mix(in srgb, var(--accent) 55%, transparent)"></span>
+          <details class="xp reveal" style="border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+            <summary style="display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:44px; padding:12px 18px">
+              <span style="display:flex; flex-direction:column; gap:3px"><span style="font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:19px; line-height:1.15">Business Process AI Engineer</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mute)">SmartSearch · Remote</span></span>
+              <span style="display:flex; align-items:center; gap:14px; flex:none"><span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.04em; color:var(--accent); white-space:nowrap">Aug 2026 — Present</span><svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div style="display:flex; flex-direction:column; gap:10px; padding:2px 18px 18px">
+              <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; max-width:900px; text-wrap:pretty">
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Develop an AI contract digitisation pipeline that uses OCR and LLMs to extract structured billing and contract-register data from signed contracts.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Improve extraction accuracy with table reconstruction, image-based fallback for tables that can't be read as text, business-rule checks and reviewer feedback.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Strengthen AI quality and data protection with evaluation datasets, regression tests and personal-data redaction before LLM processing.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Built an internal AI Control Centre on read-only Azure DevOps data (boards, pipeline runs, test results) with an insights engine for overdue work and delivery risks.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Built a meeting-notes tool using Whisper for transcription and Claude (Anthropic API) for summaries.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Created reusable project intake and delivery templates, improved compliance and admin portal modules with Data, Testing and Engineering teams, and run interactive AI demos for internal knowledge-sharing.</span></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+        <div style="position:relative">
+          <span class="node-glow" aria-hidden="true" style="position:absolute; left:-36px; top:18px; width:20px; height:20px; box-sizing:border-box; border-radius:50%; background:#0a0714; border:2px solid var(--accent); box-shadow:0 0 14px color-mix(in srgb, var(--accent) 55%, transparent)"></span>
+          <details class="xp reveal" style="border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+            <summary style="display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:44px; padding:12px 18px">
+              <span style="display:flex; flex-direction:column; gap:3px"><span style="font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:19px; line-height:1.15">Lead Data Analyst, Reporting &amp; BI</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mute)">Refurbit · United Kingdom</span></span>
+              <span style="display:flex; align-items:center; gap:14px; flex:none"><span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.04em; color:var(--accent); white-space:nowrap">Oct 2023 — Nov 2025</span><svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div style="display:flex; flex-direction:column; gap:10px; padding:2px 18px 18px">
+              <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; max-width:900px; text-wrap:pretty">
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Built an AI-assisted workflow that turns structured refurbished-hardware data into consistent online product descriptions, with human review before anything is published.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Analysed business workflows to find bottlenecks and manual steps suited to AI automation, working with stakeholders to turn pain points into practical solutions.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Automated recurring reporting and built Power BI and Metabase dashboards, cutting manual reporting effort by about 75%.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Designed dashboards and executive reports covering KPIs, customer behaviour, retention, profitability and geography.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Validated and reconciled data to improve reporting accuracy and stakeholder confidence.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Created a sustainability model estimating CO₂ savings from recycling, the company's first measurable environmental baseline.</span></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+        <div style="position:relative">
+          <span class="node-glow" aria-hidden="true" style="position:absolute; left:-36px; top:18px; width:20px; height:20px; box-sizing:border-box; border-radius:50%; background:#0a0714; border:2px solid var(--accent); box-shadow:0 0 14px color-mix(in srgb, var(--accent) 55%, transparent)"></span>
+          <details class="xp reveal" style="border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+            <summary style="display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:44px; padding:12px 18px">
+              <span style="display:flex; flex-direction:column; gap:3px"><span style="font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:19px; line-height:1.15">Senior Technical Analyst, Business Intelligence</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mute)">Inlaks · Lagos, Nigeria</span></span>
+              <span style="display:flex; align-items:center; gap:14px; flex:none"><span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.04em; color:var(--accent); white-space:nowrap">Jan 2020 — Sep 2023</span><svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div style="display:flex; flex-direction:column; gap:10px; padding:2px 18px 18px">
+              <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; max-width:900px; text-wrap:pretty">
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Led a team of 4 analysts delivering BI and management information for 200+ financial institutions.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Designed enterprise BI and MI solutions using Power BI, SQL Server, Jasper Reports, Temenos Data Analytics and Temenos Data Lake.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Wrote SQL stored procedures for regulatory reporting, AML monitoring and reconciliation, integrating Temenos T24 data, including structured JSON.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Owned end-of-week and end-of-month reporting cycles under strict regulatory deadlines.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Produced data dictionaries, data-flow and source-to-target mapping documentation.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Trained groups of up to 50 people and mentored junior analysts and interns.</span></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+        <div style="position:relative">
+          <span class="node-glow" aria-hidden="true" style="position:absolute; left:-36px; top:18px; width:20px; height:20px; box-sizing:border-box; border-radius:50%; background:#0a0714; border:2px solid var(--accent); box-shadow:0 0 14px color-mix(in srgb, var(--accent) 55%, transparent)"></span>
+          <details class="xp reveal" style="border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+            <summary style="display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:44px; padding:12px 18px">
+              <span style="display:flex; flex-direction:column; gap:3px"><span style="font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:19px; line-height:1.15">Function Lead, Data Engineering &amp; BI</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mute)">AppZone Limited · Lagos, Nigeria</span></span>
+              <span style="display:flex; align-items:center; gap:14px; flex:none"><span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.04em; color:var(--accent); white-space:nowrap">May 2016 — Dec 2019</span><svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div style="display:flex; flex-direction:column; gap:10px; padding:2px 18px 18px">
+              <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; max-width:900px; text-wrap:pretty">
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Owned delivery end to end, from requirements to build and deployment, after starting in support in 2015.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Designed executive Power BI dashboards and KPI scorecards, and delivered SSRS management information reports.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Engineered T-SQL queries, stored procedures and SSIS/ETL pipelines across SQL Server environments.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Managed 1,300+ SQL Server databases and supported the migration of 200+ to Azure SQL Managed Instance.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Built monitoring dashboards tracking application performance across 10+ banking institutions, and automated routine administration with SQL Server Agent jobs.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Cut operational failures by 65%+ and issue resolution time by 60%+ through monitoring and reporting.</span></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+      <details class="xp reveal" style="margin-top:24px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+        <summary style="display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:44px; padding:10px 18px">
+          <span style="display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px"><span style="font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:19px">Earlier roles</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mute)">2 roles · 2012 — 2016</span></span>
+          <svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div style="display:flex; flex-direction:column; gap:10px; padding:4px 14px 14px">
+          <details class="xp" style="border:1px solid var(--line); border-radius:14px; background:var(--panel); background:rgba(255,255,255,0.02)">
+            <summary style="display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:44px; padding:12px 18px">
+              <span style="display:flex; flex-direction:column; gap:3px"><span style="font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:19px; line-height:1.15">Centralised Support Analyst</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mute)">AppZone Limited · Lagos, Nigeria</span></span>
+              <span style="display:flex; align-items:center; gap:14px; flex:none"><span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.04em; color:var(--accent); white-space:nowrap">Apr 2015 — May 2016</span><svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div style="display:flex; flex-direction:column; gap:10px; padding:2px 18px 18px">
+              <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; max-width:900px; text-wrap:pretty">
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Investigated production issues alongside engineering teams, performing root-cause analysis and supporting technical resolution.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Produced operational reporting on service performance and turnaround times.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Worked directly with customers to resolve technical problems and improve service.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Collected and fed back structured customer feedback to support continuous improvement.</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="xp" style="border:1px solid var(--line); border-radius:14px; background:var(--panel); background:rgba(255,255,255,0.02)">
+            <summary style="display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:44px; padding:12px 18px">
+              <span style="display:flex; flex-direction:column; gap:3px"><span style="font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:19px; line-height:1.15">IT Intern</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mute)">Laser Concepts · Lagos, Nigeria</span></span>
+              <span style="display:flex; align-items:center; gap:14px; flex:none"><span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.04em; color:var(--accent); white-space:nowrap">Oct 2012 — Dec 2012</span><svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div style="display:flex; flex-direction:column; gap:10px; padding:2px 18px 18px">
+              <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; max-width:900px; text-wrap:pretty">
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Installed and configured networking equipment, hardware and software.</span></li>
+              <li style="display:flex; gap:12px; color:var(--mute)"><span aria-hidden="true" style="color:var(--accent)">→</span><span>Carried out system maintenance, troubleshooting, laptop repairs and antivirus deployment for clients.</span></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </details>
+      <div class="reveal" style="display:flex; flex-wrap:wrap; gap:24px 40px; margin-top:28px; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+        <div style="flex:1 1 160px; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.04em; color:var(--accent)">Education</div>
+        <div style="flex:4 1 420px; display:flex; flex-direction:column; gap:24px">
+          <div style="display:flex; flex-direction:column; gap:6px">
+            <h3 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:19px; line-height:1.15">MSc Artificial Intelligence &amp; Data Science</h3>
+            <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink)">University of Hull · 2022 — 2023</div>
+            <p style="margin:4px 0 0; max-width:760px; color:var(--mute); text-wrap:pretty">Dissertation on detecting AI-generated text with NLP and machine learning. Also built a computer vision model that recognises facial emotions.</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px">
+            <h3 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:19px; line-height:1.15">BSc Computer Science</h3>
+            <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink)">Lagos State University · 2010 — 2014</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- work -->
+    <section id="work" style="padding:0 0 44px">
+      <div class="reveal" style="display:flex; flex-direction:column; gap:10px; margin-bottom:18px; max-width:680px">
+        <div style="display:flex; align-items:center; gap:12px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute)"><span style="padding:3px 10px; border-radius:6px; background:var(--accent); color:#140d2b; font-weight:500">02</span>Work</div>
+        <h2 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:clamp(24px, 3vw, 36px); line-height:1.08; text-wrap:balance">What I've built</h2>
+        <p style="margin:0; color:var(--mute); text-wrap:pretty">Five projects, each made to be used, and each with tests, evals or validation behind the AI.</p>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap:14px">
+
+        <article class="card reveal" style="grid-column:1 / -1; display:flex; flex-direction:column; gap:14px; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase">
+            <span style="color:var(--mute)">Project 01</span>
+            <span style="padding:4px 12px; border-radius:999px; border:1px solid var(--accent); color:var(--accent)">In build</span>
+          </div>
+          <h3 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:clamp(22px, 2.4vw, 28px); line-height:1.12">Home app with a built-in eval harness</h3>
+          <p style="margin:0; max-width:780px; color:var(--mute); text-wrap:pretty">A Nigerian meal planner, household bills tracker and date night planner in one phone-friendly app. The model only chooses and arranges dishes from my own recipe data. Quantities, grocery maths and validation are plain code, so they can't be hallucinated. One eval harness scores every module on pass rate, latency and cost per passing result, with a free offline mode and a spend ledger.</p>
+          <p style="margin:0; color:var(--ink); font-size:14px">Next up: language practice for Nigerian languages, including ones from Delta.</p>
+          <div style="margin-top:auto; display:flex; flex-wrap:wrap; gap:8px"><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Python</span><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Flask</span><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Pydantic</span><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Claude API</span><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">pytest</span></div>
+          <div style="padding-top:16px; border-top:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mute)">repo → private (available on request)</div>
+        </article>
+        <article class="card reveal" style="display:flex; flex-direction:column; gap:14px; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase">
+            <span style="color:var(--mute)">Project 02</span>
+            <span style="padding:4px 12px; border-radius:999px; border:1px solid var(--accent); color:var(--accent)">In build</span>
+          </div>
+          <h3 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:21px; line-height:1.12">AI workflow automation platform</h3>
+          <p style="margin:0; color:var(--mute); text-wrap:pretty">Turns repetitive business work into a reviewed pipeline: AI generates, rules check, exceptions go to a person, and the model never approves its own work. The first workflow writes eBay product listings. New prompt versions are compared on a fixed sample before they ship, background jobs run off Postgres, and every step leaves an audit trail.</p>
+          <div style="margin-top:auto; display:flex; flex-wrap:wrap; gap:8px"><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Python</span><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">FastAPI</span><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">PostgreSQL</span><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">OpenAI API</span><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">React</span><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">TypeScript</span></div>
+          <div style="padding-top:16px; border-top:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mute)">repo → private (available on request)</div>
+        </article>
+        <article class="card reveal" style="display:flex; flex-direction:column; gap:14px; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase">
+            <span style="color:var(--mute)">Project 03</span>
+            <span style="padding:4px 12px; border-radius:999px; border:1px solid var(--line); color:var(--mute)">Prototype</span>
+          </div>
+          <h3 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:21px; line-height:1.12">Zee, an AI sales assistant</h3>
+          <p style="margin:0; color:var(--mute); text-wrap:pretty">Answers shoppers' questions from a store's live inventory, suggests alternatives, and closes the sale with a payment link, on the web, WhatsApp and Instagram. It understands Nigerian English and Pidgin. A rules engine, Claude and OpenAI sit behind the same inventory tools, so the three can be compared on the same questions.</p>
+          <div style="margin-top:auto; display:flex; flex-wrap:wrap; gap:8px"><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">JavaScript</span><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Node</span><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Claude API</span><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">OpenAI API</span><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Meta webhooks</span></div>
+          <div style="padding-top:16px; border-top:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mute)">repo → private (available on request)</div>
+        </article>
+        <article class="card reveal" style="display:flex; flex-direction:column; gap:14px; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase">
+            <span style="color:var(--mute)">Project 04</span>
+            <span style="padding:4px 12px; border-radius:999px; border:1px solid var(--line); color:var(--mute)">Playable</span>
+          </div>
+          <h3 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:21px; line-height:1.12">Who's Sus?</h3>
+          <p style="margin:0; color:var(--mute); text-wrap:pretty">A mobile-first party game for friends: murder mystery, imposter, who's lying, and an original card game. Play is real-time over WebSockets, and each private card goes only to its own player's session. Optional AI mystery generation is checked against a strict schema and falls back to a built-in case if the output is invalid.</p>
+          <div style="margin-top:auto; display:flex; flex-wrap:wrap; gap:8px"><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Python</span><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">FastAPI</span><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">WebSockets</span><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">SQLite</span><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">JavaScript</span></div>
+          <div style="padding-top:16px; border-top:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mute)">repo → private (available on request)</div>
+        </article>
+        <article class="card reveal" style="display:flex; flex-direction:column; gap:14px; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase">
+            <span style="color:var(--mute)">Project 05</span>
+            <span style="padding:4px 12px; border-radius:999px; border:1px solid var(--line); color:var(--mute)">Built</span>
+          </div>
+          <h3 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:21px; line-height:1.12">Landed, a relocation planner</h3>
+          <p style="margin:0; color:var(--mute); text-wrap:pretty">For people moving abroad: a visa checklist, legal and housing contacts, shopping lists and a country guide covering six countries. A single-page app that saves progress in the browser.</p>
+          <div style="margin-top:auto; display:flex; flex-wrap:wrap; gap:8px"><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">React</span><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">JavaScript</span></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- impact -->
+    <section id="impact" style="padding:0 0 48px">
+      <div class="reveal" style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px; max-width:680px">
+        <div style="display:flex; align-items:center; gap:12px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute)"><span style="padding:3px 10px; border-radius:6px; background:var(--accent); color:#140d2b; font-weight:500">03</span>Impact</div>
+        <h2 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:clamp(24px, 3vw, 36px); line-height:1.08; text-wrap:balance">Impact, measured</h2>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap:14px">
+        <div class="card reveal" style="display:flex; flex-direction:column; gap:14px; padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute)">Before and after</div>
+          <div style="display:flex; flex-direction:column; gap:6px">
+            <div style="display:flex; flex-direction:column; gap:1px">
+              <div style="font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:14px; line-height:1.2">Manual reporting effort <span style="color:var(--accent)">−75%</span></div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mute)">Refurbit · automated recurring reports</div>
+            </div>
+            <div style="display:grid; grid-template-columns:44px 1fr 34px; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:11px">
+              <span style="color:var(--mute)">Before</span>
+              <span aria-hidden="true" style="display:block; height:8px; border-radius:4px; background:rgba(190,170,255,0.08)"><span class="bar" style="display:block; width:100%; height:100%; border-radius:4px; background:rgba(190,170,255,0.28)"></span></span>
+              <span style="text-align:right; color:var(--mute)">100</span>
+            </div>
+            <div style="display:grid; grid-template-columns:44px 1fr 34px; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:11px">
+              <span style="color:var(--mute)">After</span>
+              <span aria-hidden="true" style="display:block; height:8px; border-radius:4px; background:rgba(190,170,255,0.08)"><span class="bar" style="display:block; width:25%; height:100%; border-radius:4px; background:var(--accent)"></span></span>
+              <span style="text-align:right; color:var(--ink)">25</span>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px">
+            <div style="display:flex; flex-direction:column; gap:1px">
+              <div style="font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:14px; line-height:1.2">Operational failures <span style="color:var(--accent)">−65%+</span></div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mute)">AppZone · monitoring and reporting</div>
+            </div>
+            <div style="display:grid; grid-template-columns:44px 1fr 34px; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:11px">
+              <span style="color:var(--mute)">Before</span>
+              <span aria-hidden="true" style="display:block; height:8px; border-radius:4px; background:rgba(190,170,255,0.08)"><span class="bar" style="display:block; width:100%; height:100%; border-radius:4px; background:rgba(190,170,255,0.28)"></span></span>
+              <span style="text-align:right; color:var(--mute)">100</span>
+            </div>
+            <div style="display:grid; grid-template-columns:44px 1fr 34px; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:11px">
+              <span style="color:var(--mute)">After</span>
+              <span aria-hidden="true" style="display:block; height:8px; border-radius:4px; background:rgba(190,170,255,0.08)"><span class="bar" style="display:block; width:35%; height:100%; border-radius:4px; background:var(--accent)"></span></span>
+              <span style="text-align:right; color:var(--ink)">35</span>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px">
+            <div style="display:flex; flex-direction:column; gap:1px">
+              <div style="font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:14px; line-height:1.2">Issue resolution time <span style="color:var(--accent)">−60%+</span></div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mute)">AppZone · reporting and process fixes</div>
+            </div>
+            <div style="display:grid; grid-template-columns:44px 1fr 34px; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:11px">
+              <span style="color:var(--mute)">Before</span>
+              <span aria-hidden="true" style="display:block; height:8px; border-radius:4px; background:rgba(190,170,255,0.08)"><span class="bar" style="display:block; width:100%; height:100%; border-radius:4px; background:rgba(190,170,255,0.28)"></span></span>
+              <span style="text-align:right; color:var(--mute)">100</span>
+            </div>
+            <div style="display:grid; grid-template-columns:44px 1fr 34px; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:11px">
+              <span style="color:var(--mute)">After</span>
+              <span aria-hidden="true" style="display:block; height:8px; border-radius:4px; background:rgba(190,170,255,0.08)"><span class="bar" style="display:block; width:40%; height:100%; border-radius:4px; background:var(--accent)"></span></span>
+              <span style="text-align:right; color:var(--ink)">40</span>
+            </div>
+          </div>
+        </div>
+        <div class="card reveal" style="display:flex; flex-direction:column; gap:14px; padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute)">Years in each role</div>
+          <div style="display:flex; flex-direction:column; gap:5px">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px">
+              <div style="font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:14px">AppZone</div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">≈ 4.7 yrs</div>
+            </div>
+            <span aria-hidden="true" style="display:block; height:8px; border-radius:4px; background:rgba(190,170,255,0.08)"><span class="bar" style="display:block; width:100%; height:100%; border-radius:4px; background:var(--accent)"></span></span>
+            <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mute)">2015 — 2019 · 1,300+ databases managed</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:5px">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px">
+              <div style="font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:14px">Inlaks</div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">≈ 3.8 yrs</div>
+            </div>
+            <span aria-hidden="true" style="display:block; height:8px; border-radius:4px; background:rgba(190,170,255,0.08)"><span class="bar" style="display:block; width:80%; height:100%; border-radius:4px; background:var(--accent)"></span></span>
+            <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mute)">2020 — 2023 · 200+ institutions, team of 4</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:5px">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px">
+              <div style="font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:14px">Refurbit</div>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">≈ 2.1 yrs</div>
+            </div>
+            <span aria-hidden="true" style="display:block; height:8px; border-radius:4px; background:rgba(190,170,255,0.08)"><span class="bar" style="display:block; width:45%; height:100%; border-radius:4px; background:var(--accent)"></span></span>
+            <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mute)">2023 — 2025 · reporting automation and an AI workflow</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- skills -->
+    <section id="skills" style="padding:0 0 44px">
+      <div class="reveal" style="display:flex; flex-direction:column; gap:10px; margin-bottom:18px; max-width:680px">
+        <div style="display:flex; align-items:center; gap:12px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute)"><span style="padding:3px 10px; border-radius:6px; background:var(--accent); color:#140d2b; font-weight:500">04</span>Skills</div>
+        <h2 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:clamp(24px, 3vw, 36px); line-height:1.08; text-wrap:balance">What I work with</h2>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap:14px">
+        <div class="card reveal" style="display:flex; flex-direction:column; gap:16px; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+          <h3 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:17px">AI &amp; automation</h3>
+          <div style="display:flex; flex-wrap:wrap; gap:8px"><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">LLMs</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">OpenAI &amp; Claude APIs</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Prompt engineering</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">AI output validation</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">OCR</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Whisper</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Workflow automation</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">NLP</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Computer vision</span></div>
+        </div>
+        <div class="card reveal" style="display:flex; flex-direction:column; gap:16px; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+          <h3 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:17px">Data &amp; development</h3>
+          <div style="display:flex; flex-wrap:wrap; gap:8px"><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Python</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">SQL / T-SQL</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">FastAPI</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">React</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">PostgreSQL</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">SQL Server</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Azure SQL</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">ETL / SSIS</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">APIs &amp; JSON</span></div>
+        </div>
+        <div class="card reveal" style="display:flex; flex-direction:column; gap:16px; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+          <h3 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:17px">Business intelligence</h3>
+          <div style="display:flex; flex-wrap:wrap; gap:8px"><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Power BI</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">DAX</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Power Query</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Metabase</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">SSRS</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Data modelling</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">KPI &amp; MI reporting</span></div>
+        </div>
+        <div class="card reveal" style="display:flex; flex-direction:column; gap:16px; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+          <h3 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:17px">Process &amp; governance</h3>
+          <div style="display:flex; flex-wrap:wrap; gap:8px"><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Requirements gathering</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Data validation</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Reconciliation</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Data governance</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Regulatory reporting</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Technical documentation</span><span style="padding:5px 12px; border-radius:999px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink)">Mentoring</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- approach -->
+    <section id="approach" style="padding:0 0 44px">
+      <div class="reveal" style="display:flex; flex-direction:column; gap:10px; margin-bottom:18px; max-width:680px">
+        <div style="display:flex; align-items:center; gap:12px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute)"><span style="padding:3px 10px; border-radius:6px; background:var(--accent); color:#140d2b; font-weight:500">05</span>Approach</div>
+        <h2 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:clamp(24px, 3vw, 36px); line-height:1.08; text-wrap:balance">How I work</h2>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap:14px">
+        <div class="card reveal" style="display:flex; flex-direction:column; gap:14px; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; color:var(--mute)">A</div>
+          <h3 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:19px">Measure it</h3>
+          <p style="margin:0; color:var(--mute); text-wrap:pretty">A data analysis background means claims about model quality come with evidence: pass rate, latency and cost per passing result, and prompt versions compared before they ship.</p>
+        </div>
+        <div class="card reveal" style="display:flex; flex-direction:column; gap:14px; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; color:var(--mute)">B</div>
+          <h3 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:19px">AI proposes, code decides</h3>
+          <p style="margin:0; color:var(--mute); text-wrap:pretty">The model picks, drafts and generates. Validation, arithmetic and approvals stay in plain code and with people, so the AI can't sign off its own work.</p>
+        </div>
+        <div class="card reveal" style="display:flex; flex-direction:column; gap:14px; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--panel)">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; color:var(--mute)">C</div>
+          <h3 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:19px">Use it daily</h3>
+          <p style="margin:0; color:var(--mute); text-wrap:pretty">Most of these started as tools for my own household, so they have to hold up on an ordinary evening, not just in a demo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- contact -->
+    <section id="contact" style="padding:0 0 36px">
+      <div class="reveal" style="display:flex; flex-wrap:wrap; align-items:center; gap:40px 56px">
+        <div style="flex:1 1 300px; display:flex; flex-direction:column; gap:14px">
+          <div style="display:flex; align-items:center; gap:12px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute)"><span style="padding:3px 10px; border-radius:6px; background:var(--accent); color:#140d2b; font-weight:500">06</span>Contact</div>
+          <h2 style="margin:0; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:clamp(26px, 3.4vw, 42px); line-height:1.05; text-wrap:balance">Want to talk about AI engineering, evals or data?</h2>
+          <p style="margin:0; color:var(--mute); text-wrap:pretty">Email is the quickest way to reach me.</p>
+        </div>
+        <div style="flex:1 1 420px; display:flex; justify-content:center; padding:8px 18px 22px 8px">
+          <div style="position:relative; width:100%; max-width:480px">
+            <div aria-hidden="true" style="position:absolute; inset:0; transform:translate(16px,16px) rotate(2.5deg); border:1px solid var(--line); border-radius:18px; background:rgba(18,13,34,0.7)"></div>
+            <div class="bizcard" style="position:relative; overflow:hidden; display:flex; flex-direction:column; gap:18px; min-height:240px; padding:22px; border:1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius:18px; background:#140f26; box-shadow:0 30px 60px -30px rgba(0,0,0,0.8)">
+              <svg aria-hidden="true" viewBox="0 0 200 200" style="position:absolute; right:-60px; bottom:-60px; width:220px; height:220px; pointer-events:none"><g fill="none" stroke="var(--accent)" stroke-opacity="0.28" stroke-width="1.2"><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="100"/></g></svg>
+              <div style="position:relative; display:flex; justify-content:space-between; align-items:flex-start; gap:16px">
+                <div style="display:flex; flex-direction:column; gap:6px">
+                  <div style="font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:24px; line-height:1.05">Adetola Sanni</div>
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent)">AI Engineer · Data Analyst</div>
+                </div>
+                <div aria-hidden="true" style="flex:none; display:flex; align-items:center; justify-content:center; width:52px; height:52px; border:1px solid var(--accent); border-radius:50%; font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:15px; color:var(--accent)">AS</div>
+              </div>
+              <div style="position:relative; display:flex; flex-direction:column; font-family:'JetBrains Mono',monospace; font-size:12px">
+            <div style="display:grid; grid-template-columns:78px 1fr; align-items:center; gap:12px; border-top:1px solid var(--line)">
+              <span style="color:var(--mute); letter-spacing:0.08em; text-transform:uppercase; font-size:11px">email</span><a class="link-row" href="mailto:sannitl@yahoo.com" style="display:flex; align-items:center; min-height:40px; text-decoration:none; overflow-wrap:anywhere">sannitl@yahoo.com</a>
+            </div>
+            <div style="display:grid; grid-template-columns:78px 1fr; align-items:center; gap:12px; border-top:1px solid var(--line)">
+              <span style="color:var(--mute); letter-spacing:0.08em; text-transform:uppercase; font-size:11px">linkedin</span><a class="link-row" href="https://linkedin.com/in/adetola-sanni-305b15102" style="display:flex; align-items:center; min-height:40px; text-decoration:none; overflow-wrap:anywhere">linkedin.com/in/adetola-sanni</a>
+            </div>
+            <div style="display:grid; grid-template-columns:78px 1fr; align-items:center; gap:12px; border-top:1px solid var(--line)">
+              <span style="color:var(--mute); letter-spacing:0.08em; text-transform:uppercase; font-size:11px">github</span><a class="link-row" href="https://github.com/detaller" style="display:flex; align-items:center; min-height:40px; text-decoration:none; overflow-wrap:anywhere">github.com/detaller</a>
+            </div>
+            <div style="display:grid; grid-template-columns:78px 1fr; align-items:center; gap:12px; border-top:1px solid var(--line)">
+              <span style="color:var(--mute); letter-spacing:0.08em; text-transform:uppercase; font-size:11px">based</span><span style="display:flex; align-items:center; min-height:40px">Hull, United Kingdom</span>
+            </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 24px; padding:12px 0 24px; border-top:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; color:var(--mute)">
+      <span>© 2026 Adetola Sanni</span>
+      <a class="nav-a" href="#top" style="display:inline-flex; align-items:center; min-height:44px; text-decoration:none">Back to top ↑</a>
+    </footer>
+
+  </div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('typed');
+  if(!el||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  var phrases=['AI systems you can measure','evaluation harnesses','LLM workflows with a human in the loop','dashboards people trust'];
+  var i=0,j=phrases[0].length,del=true;
+  function tick(){
+    var full=phrases[i];
+    j+=del?-1:1;
+    el.textContent=full.slice(0,j);
+    var d=del?32:65;
+    if(!del&&j===full.length){d=1800;del=true;}
+    else if(del&&j===0){del=false;i=(i+1)%phrases.length;d=350;}
+    setTimeout(tick,d);
+  }
+  setTimeout(tick,2200);
+})();
+</script>
+</body>
+</html>
